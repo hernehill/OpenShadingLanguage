@@ -14,7 +14,7 @@ with scope("config") as c:
 
 requires = [
     "pugixml-1.14",
-    "boost-1.88",
+    "boost-1.90",
     "openexr-3.4",
     "ocio-2.5.2",
     "oiio-3.0.9",
