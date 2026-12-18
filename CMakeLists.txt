@@ -207,6 +207,23 @@ include (dependency_utils)
 # Utilities and options related to finding python and making python bindings
 include (pythonutils)
 
+#############################################################
+# HH
+# rez-pip packages of pybind11 don't set PYBIND11_ROOT; their CMake
+# config lives inside the Python package on PYTHONPATH.
+if (DEFINED ENV{PYBIND11_ROOT})
+    set (pybind11_ROOT $ENV{PYBIND11_ROOT})
+else ()
+    find_path (HH_PYBIND11_CMAKEDIR pybind11Config.cmake
+               PATHS ENV PYTHONPATH
+               PATH_SUFFIXES pybind11/share/cmake/pybind11
+               NO_DEFAULT_PATH)
+    if (HH_PYBIND11_CMAKEDIR)
+        set (pybind11_DIR ${HH_PYBIND11_CMAKEDIR})
+    endif ()
+endif ()
+#############################################################
+
 # Dependency finding utilities and all dependency-related options
 include (externalpackages)
 include (flexbison)
