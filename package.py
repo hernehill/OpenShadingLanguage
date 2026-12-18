@@ -20,7 +20,9 @@ requires = [
     "oiio-3.0.9",
 ]
 
-private_build_requires = []
+private_build_requires = [
+    "visual_studio",
+]
 
 variants = [
     ["python-3.13"],
@@ -32,19 +34,21 @@ def commands():
     env.OSL_ROOT = "{root}"
     env.OSL_LOCATION = "{root}"
     env.OSL_INCLUDE_DIR = "{root}/include"
-    env.OSL_LIBRARY_DIR = "{root}/lib64"
+    env.OSL_LIBRARY_DIR = "{root}/lib"
 
     env.PATH.append("{root}/bin")
-    env.LD_LIBRARY_PATH.append("{root}/lib64")
-    env.PKG_CONFIG_PATH.append("{root}/lib64/cmake/OSL")
+    env.LD_LIBRARY_PATH.append("{root}/bin")
+    env.LIB.append("{root}/lib")
+    env.LD_LIBRARY_PATH.append("{root}/lib")
+    env.PKG_CONFIG_PATH.append("{root}/lib/cmake/OSL")
 
     if "python" in resolve:
         python_ver = resolve["python"].version
         if python_ver.major == 3:
             if python_ver.minor == 11:
-                env.PYTHONPATH.append("{root}/lib64/python3.11/site-packages")
+                env.PYTHONPATH.append("{root}/lib/python3.11/site-packages")
             elif python_ver.minor == 13:
-                env.PYTHONPATH.append("{root}/lib64/python3.13/site-packages")
+                env.PYTHONPATH.append("{root}/lib/python3.13/site-packages")
 
 
 build_system = "cmake"
